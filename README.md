@@ -15,11 +15,47 @@ I stand up the quality function in places that do not have one yet: strategy, hi
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Appium](https://img.shields.io/badge/Appium-662D91?style=flat-square&logo=appium&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
 ---
 
-### Experience
+### What I specialize in
 
+- **QA leadership and organization design.** I join where quality has no home yet and build it: the operating model, roles, hiring bar, onboarding, and the working agreement with product and engineering. Done at Bimebazar, Bittsi, and Digikala.
+- **Test strategy and architecture.** Risk-first, multi-layer plans that decide what to test where (API, UI, end to end) and what to leave out. Used for a full backend/frontend rewrite shipped with production leakage under 5%.
+- **Automation that people trust.** Playwright end-to-end suites for critical journeys, Postman collections and API checks ahead of client work, and regression suites that stay maintained instead of rotting.
+- **Test management and traceability.** Step-by-step cases in Xray, TestRail, and Zephyr, one defect flow in Jira, and reporting that gives QA, development, and product the same picture. Structured coverage went from about 20% to over 90%.
+- **Mobile and device infrastructure.** Real-device labs and the tooling around them: ADB, scrcpy streaming, Appium, WebDriverAgent, device leasing for CI, and clean-state resets between sessions. See DeviceFarmz below.
+- **AI-assisted testing.** Prompt-driven test generation and execution (Melman), AI-drafted cases, and natural-language queries over device inventories. Treated as engineering problems with tests, not demos.
+- **Regulated and high-traffic domains.** Banking, insurance, fintech, ride-hailing, and q-commerce: where defects cost money and release discipline matters.
+
+### Open source
+
+| Project | Stack | What it is |
+|:--|:--|:--|
+| [**DeviceFarmz**](https://github.com/Miladashrafii/devicefarmz) `v1.0.0` | `TypeScript` | A self-hosted device farm. Control real Android phones (iOS experimental) from the browser with live H.264 screen streaming, and run automation against them. |
+| [**TestTick**](https://github.com/Miladashrafii/TestTick) | `TypeScript` | A modern test case management system in the spirit of TestLink, with Persian RTL support, CI integration, and an API. |
+
+**DeviceFarmz**
+
+- Remote control from the browser: live screen over H.264 (scrcpy + WebCodecs) with a screenshot fallback, touch and typing, shell, logcat, APK install, file explorer
+- Built for teams and CI: device leases with TTL and heartbeat, an Appium gateway, API tokens, signed webhooks, and a `devicefarmz ci run` command for pipelines
+- Safe reuse: phones are cleaned (force-stop, clear data, or uninstall) between sessions, with groups, booking windows, and quotas
+- Auth and recording: OIDC and LDAP sign-in, roles, session recording (video plus device log)
+- Built-in simulator so the whole product runs without hardware; 41 automated tests, including protocol-level mocks for adb, WebDriverAgent, OIDC, and LDAP
+
+**TestTick**
+
+- Familiar TestLink concepts (projects, suites, cases, plans, builds, executions, requirements) with a faster UI, dark mode, and keyboard-driven execution
+- English and Persian with correct LTR and RTL layouts
+- Automation results land next to manual runs: JUnit XML ingest mapped by automation key, plus flaky-test and regression insights
+- REST and GraphQL APIs, CSV, JSON, XLSX, and TestLink XML import and export, review workflow, and exploratory sessions
+- Next.js, React, TypeScript, Prisma, and Auth.js
+
+### Experience
 **[Bimebazar](https://bimebazar.com)** — QA Lead — Senior QA Engineer  
 Sep 2025 — Present · Tehran · Insurance
 
@@ -64,25 +100,25 @@ Jan 2016 — Jan 2018 · Tehran
 
 - Product owner for the Faculty Recruitment Center’s electronic archive: requirements, priorities, and operator quality during a physical-to-digital migration
 
-### Code
+### Also on my GitHub
 
-| Repo | | What it is |
-|:--|:--|:--|
-| [**awesome-playwright**](https://github.com/Miladashrafii/awesome-playwright) | `list` | Curated tools, utils, and projects around Playwright |
-| [**cryptometer**](https://github.com/Miladashrafii/cryptometer) | `JavaScript` | Real-time crypto analytics: charts, indicators, and a trading-system simulation |
+Forks I keep for reference: [awesome-playwright](https://github.com/Miladashrafii/awesome-playwright) (curated Playwright tools and projects) and [cryptometer](https://github.com/Miladashrafii/cryptometer) (real-time crypto analytics with charting and a trading-system simulation). Some of my work, such as Melman, my prompt-driven Playwright studio, is still private.
 
 ### Stack
 
 ```
 Languages        Python · JavaScript · TypeScript · SQL · C
+Application      Node.js · React · Next.js · Express · Prisma · SQLite · WebSockets
 UI automation    Playwright · Selenium · Appium · Robot Framework
+Mobile / devices ADB · scrcpy · WebDriverAgent · Appium · device labs
 API              Postman · REST · data-driven collections · API checks before client work
 Test management  Jira · Xray · TestRail · Zephyr · Testlink · Azure DevOps
 Defects          Jira · Bugzilla · Azure DevOps
-Platform         Linux · Git · OKD · CI/CD · Confluence · LambdaTest
+Platform         Linux · Git · OKD · CI/CD · GitHub Actions · Confluence · LambdaTest
 Practice         Test strategy · architecture · E2E · API · functional · integration
                  regression · risk · defect management · Agile / Scrum · team leadership
-Exploring        AI agents for testing · k6 · JMeter · load and performance
+Exploring        AI agents for testing · LLM-assisted case generation · k6 · JMeter
+                 load and performance
 ```
 
 ### Education
