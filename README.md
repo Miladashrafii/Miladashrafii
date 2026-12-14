@@ -29,15 +29,24 @@ I stand up the quality function in places that do not have one yet: strategy, hi
 - **Automation that people trust.** Playwright end-to-end suites for critical journeys, Postman collections and API checks ahead of client work, and regression suites that stay maintained instead of rotting.
 - **Test management and traceability.** Step-by-step cases in Xray, TestRail, and Zephyr, one defect flow in Jira, and reporting that gives QA, development, and product the same picture. Structured coverage went from about 20% to over 90%.
 - **Mobile and device infrastructure.** Real-device labs and the tooling around them: ADB, scrcpy streaming, Appium, WebDriverAgent, device leasing for CI, and clean-state resets between sessions. See DeviceFarmz below.
-- **AI-assisted testing.** Prompt-driven test generation and execution (Melman), AI-drafted cases, and natural-language queries over device inventories. Treated as engineering problems with tests, not demos.
+- **AI-assisted testing.** Prompt-driven test generation and execution (Melman), AI-drafted cases, and natural-language queries over device inventories. Treated as engineering problems with tests, not demos. The public rule is [QA Brief](https://github.com/Miladashrafii/qa-brief): a model may narrate a run, and it does not file the defect or make the release call.
 - **Regulated and high-traffic domains.** Banking, insurance, fintech, ride-hailing, and q-commerce: where defects cost money and release discipline matters.
 
 ### Open source
 
 | Project | Stack | What it is |
 |:--|:--|:--|
+| [**QA Brief**](https://github.com/Miladashrafii/qa-brief) | `JavaScript` | A release desk for Playwright. It runs a catalog of checks, files a product defect only when an assertion fails, and computes ship, conditional, hold, or inconclusive. |
 | [**DeviceFarmz**](https://github.com/Miladashrafii/devicefarmz) `v1.0.0` | `TypeScript` | A self-hosted device farm. Control real Android phones (iOS experimental) from the browser with live H.264 screen streaming, and run automation against them. |
 | [**TestTick**](https://github.com/Miladashrafii/TestTick) | `TypeScript` | A modern test case management system in the spirit of TestLink, with Persian RTL support, CI integration, and an API. |
+
+**QA Brief**
+
+- The catalog is the oracle. Each automated title starts with its case id, so a result that cannot be traced cannot ship.
+- Only an assertion failure becomes a product defect. A dead environment or a locator that never resolves stays off the defect ledger. A critical check with no result is inconclusive.
+- A later green run does not close the record. A person closes it, and only after a stable retest. If that assertion fails again, the record reopens.
+- An optional narration may restate the brief. It cannot cite an unknown id or argue for a different call. The release path does not need a model.
+- The same suite proves the sequence on a loopback board: a healthy build ships, a defective build holds, a green retest stays conditional, and a confirmed retest ships. GitHub Actions runs that sequence.
 
 **DeviceFarmz**
 
@@ -64,7 +73,7 @@ Sep 2025 — Present · Tehran · Insurance
 - Raised structured coverage from about **20% to over 90%** in Xray with step-by-step cases
 - Led Playwright automation for critical journeys and a multi-layer strategy for a full backend/frontend rewrite — the largest release in company history — with production leakage **under 5%**
 - Standardized defect management, reporting, and follow-up so QA, development, and product work from the same picture
-- Researching **AI agents for testing** and the next maturity step: performance and load. Building **Melman**, a prompt-driven studio for Playwright generation and execution
+- Researching **AI agents for testing** and the next maturity step: performance and load. Building **Melman**, a prompt-driven studio for Playwright generation and execution, and [**QA Brief**](https://github.com/Miladashrafii/qa-brief), the public release desk where a model does not own the call
 
 **Bittsi** — QA Lead  
 May 2025 — Sep 2025 · Remote · California · SaaS
